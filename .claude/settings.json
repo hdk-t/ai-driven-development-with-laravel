@@ -1,33 +1,57 @@
 {
   "permissions": {
     "allow": [
-      "Bash(php artisan *)",
-      "Bash(composer *)",
-      "Bash(./vendor/bin/pint *)",
-      "Bash(./vendor/bin/pest *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git status)",
-      "Bash(git diff *)",
-      "Bash(npm run *)"
+      "WebSearch",
+      "Edit",
+      "Write",
+      "Bash(tree:*)",
+      "Bash(mkdir:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git -C * add:*)",
+      "Bash(git -C * commit:*)",
+      "Bash(php artisan:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm install:*)",
+      "Bash(npm ci:*)",
+      "Bash(composer:*)",
+      "Bash(./vendor/bin/phpunit:*)"
+    ],
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(git -C * push:*)",
+      "Bash(git -C * reset:*)",
+      "Bash(git -C * rebase:*)",
+      "Bash(php artisan migrate:fresh:*)",
+      "Bash(php artisan migrate:reset:*)",
+      "Bash(php artisan migrate:refresh:*)",
+      "Bash(php artisan migrate:rollback:*)",
+      "Bash(php artisan db:wipe:*)",
+      "Bash(php artisan tinker:*)"
     ],
     "deny": [
-      "Bash(rm -rf *)",
-      "Bash(php artisan db:wipe *)",
-      "Bash(php artisan migrate:fresh --seed)"
-    ]
-  },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "if echo \"$CLAUDE_TOOL_INPUT_FILE_PATH\" | grep -q '\\.php$'; then ./vendor/bin/pint \"$CLAUDE_TOOL_INPUT_FILE_PATH\"; fi"
-          }
-        ]
-      }
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/secrets/**)",
+      "Read(id_rsa)",
+      "Read(id_ed25519)",
+      "Edit(./.env*)",
+      "Edit(**/secrets/**)",
+      "Write(.env*)",
+      "Write(**/secrets/**)",
+      "Bash(sudo:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(nc:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npm remove:*)",
+      "Bash(psql:*)",
+      "Bash(mysql:*)",
+      "Bash(mongod:*)"
     ]
   }
 }
